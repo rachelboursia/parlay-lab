@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Parlay Lab</title>
+  <link rel="icon" type="image/png" href="./parlay-lab-jenkins.png" />
+  <link rel="apple-touch-icon" href="./parlay-lab-jenkins.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-wrap">
+      <img src="./parlay-lab-jenkins.png" alt="Parlay Lab Jenkins Logo" class="brand-logo" />
+      <h1>Parlay Lab</h1>
+    </div>
+    <button id="slip-badge" class="badge-btn" type="button">
+      Slip (<span id="slip-count">0</span>)
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- SOCCER TAB -->
+    <section id="tab-soccer" class="tab-panel active">
+      <div class="pill-row" id="league-filters">
+        <button class="pill active" data-league="EPL" type="button">EPL</button>
+        <button class="pill" data-league="La Liga" type="button">La Liga</button>
+        <button class="pill" data-league="Serie A" type="button">Serie A</button>
+        <button class="pill" data-league="League 1" type="button">League 1</button>
+        <button class="pill" data-league="League 2" type="button">League 2</button>
+      </div>
+
+      <div id="league-header" class="card league-summary"></div>
+      <div id="soccer-list" class="card-stack"></div>
+    </section>
+
+    <!-- FIGHTS TAB -->
+    <section id="tab-fights" class="tab-panel">
+      <div class="segmented-control">
+        <button class="seg-btn active" data-sport="UFC" type="button">UFC</button>
+        <button class="seg-btn" data-sport="Boxing" type="button">Boxing</button>
+      </div>
+      <div id="fights-list" class="card-stack"></div>
+    </section>
+
+    <!-- PARLAY BUILDER TAB -->
+    <section id="tab-parlay" class="tab-panel">
+      <div class="book-toggle">
+        <button class="book-btn active" data-book="Caesars" type="button">Caesars</button>
+        <button class="book-btn" data-book="DraftKings" type="button">DraftKings</button>
+      </div>
+
+      <div class="card">
+        <h2>Parlay Calculator</h2>
+        <label for="parlay-wager">Wager Amount ($)</label>
+        <input id="parlay-wager" type="number" min="0" step="1" value="25" />
+
+        <div class="summary-grid">
+          <div>
+            <small>Combined Odds</small>
+            <strong id="combined-odds">+0</strong>
+          </div>
+          <div>
+            <small>Est. Payout</small>
+            <strong id="combined-payout">$0.00</strong>
+          </div>
+          <div>
+            <small>Implied Prob</small>
+            <strong id="combined-prob">0.0%</strong>
+          </div>
+        </div>
+
+        <div class="slip-actions">
+          <input id="slip-name" type="text" placeholder="Optional slip name (e.g., Weekend 3-Leg)" />
+          <button id="save-slip-btn" class="btn-primary hidden" type="button">Save Practice Slip</button>
+          <button id="clear-slip-btn" class="btn-clear hidden" type="button">Clear Current Slip</button>
+        </div>
+      </div>
+
+      <div id="conflict-alert" class="alert hidden"></div>
+      <ul id="parlay-list" class="slip-list"></ul>
+
+      <div class="card">
+        <h2>Add Custom Leg</h2>
+        <div class="add-leg-grid">
+          <input id="leg-event" type="text" placeholder="Match / Fight (e.g., Arsenal vs Chelsea)" />
+          <select id="leg-market">
+            <option value="Moneyline">Moneyline</option>
+            <option value="Total">Total</option>
+            <option value="Spread">Spread</option>
+            <option value="Prop">Prop</option>
+          </select>
+        </div>
+        <div class="add-leg-grid">
+          <input id="leg-label" type="text" placeholder="Pick (e.g., Over 2.5 Goals)" />
+          <input id="leg-odds" type="text" placeholder="Odds (e.g., -115 or +180)" />
+        </div>
+        <button id="add-leg-btn" class="btn-primary" type="button">Add Leg</button>
+      </div>
+
+      <div class="card">
+        <div class="saved-header">
+          <h2>Saved Practice Slips</h2>
+          <span id="saved-count" class="count-pill">0</span>
+        </div>
+        <div id="saved-slips-list" class="saved-list"></div>
+      </div>
+    </section>
+
+    <!-- LINKS TAB -->
+    <section id="tab-links" class="tab-panel">
+      <div class="card">
+        <h2>Sportsbooks & Research</h2>
+        <a class="link-btn" href="https://sportsbook.caesars.com" target="_blank" rel="noopener">Caesars Sportsbook ↗</a>
+        <a class="link-btn" href="https://sportsbook.draftkings.com" target="_blank" rel="noopener">DraftKings Sportsbook ↗</a>
+        <a class="link-btn" href="https://www.flashscore.com" target="_blank" rel="noopener">Flashscore (Live Scores & Form) ↗</a>
+        <a class="link-btn" href="https://www.sofascore.com" target="_blank" rel="noopener">Sofascore (Stats & Lineups) ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="tab-soccer" type="button">Soccer</button>
+    <button class="nav-btn" data-target="tab-fights" type="button">Fights</button>
+    <button class="nav-btn" data-target="tab-parlay" type="button">Parlay</button>
+    <button class="nav-btn" data-target="tab-links" type="button">Links</button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>
